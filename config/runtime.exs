@@ -31,16 +31,16 @@ mail_from = System.get_env("MAIL_FROM", "scott.sproule@gmail.com")
 config :shelley_plants, :mail_sender,
   name: "Biosphere Native Plants",
   address: mail_from,
-  reply_to: System.get_env("MAIL_REPLY_TO", "biosphere-native-plants@outlook.com")
+  reply_to: System.get_env("MAIL_REPLY_TO", "biosphere_native_plants@outlook.com")
 
 # Contact form messages go to CONTACT_EMAIL; every contact and newsletter
 # email is also BCC'd to EMAIL_BCC (comma-separated), which also gets a notice
 # of each new account registration.
 config :shelley_plants, :outreach,
-  contact_recipient: System.get_env("CONTACT_EMAIL", "shellsphoto44@gmail.com"),
+  contact_recipient: System.get_env("CONTACT_EMAIL", "biosphere_native_plants@outlook.com"),
   bcc:
     "EMAIL_BCC"
-    |> System.get_env("scott.sproule@gmail.com,biosphere-native-plants@outlook.com")
+    |> System.get_env("scott.sproule@gmail.com,biosphere_native_plants@outlook.com")
     |> String.split(",", trim: true)
     |> Enum.map(&String.trim/1)
 

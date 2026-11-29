@@ -21,11 +21,11 @@ defmodule ShelleyPlants.OutreachTest do
       assert message.name == "Jane Gardener"
 
       assert_email_sent(fn email ->
-        assert email.to == [{"", "shellsphoto44@gmail.com"}]
+        assert email.to == [{"", "biosphere_native_plants@outlook.com"}]
 
         assert email.bcc == [
                  {"", "scott.sproule@gmail.com"},
-                 {"", "biosphere-native-plants@outlook.com"}
+                 {"", "biosphere_native_plants@outlook.com"}
                ]
 
         assert email.reply_to == {"Jane Gardener", "jane@example.com"}
@@ -58,11 +58,11 @@ defmodule ShelleyPlants.OutreachTest do
 
         assert email.bcc == [
                  {"", "scott.sproule@gmail.com"},
-                 {"", "biosphere-native-plants@outlook.com"}
+                 {"", "biosphere_native_plants@outlook.com"}
                ]
 
         assert email.subject =~ "Welcome"
-        assert email.reply_to == {"", "biosphere-native-plants@outlook.com"}
+        assert email.reply_to == {"", "biosphere_native_plants@outlook.com"}
         assert email.html_body =~ "Hi Sam,"
         assert email.html_body =~ "/plants/gallery"
       end)

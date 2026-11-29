@@ -63,13 +63,13 @@ defmodule ShelleyPlantsWeb.UserLive.RegistrationTest do
       assert_received {:email, %{subject: "Welcome to" <> _} = welcome}
       assert welcome.to == [{"", email}]
       assert welcome.bcc == []
-      assert welcome.reply_to == {"", "biosphere-native-plants@outlook.com"}
+      assert welcome.reply_to == {"", "biosphere_native_plants@outlook.com"}
 
       assert_received {:email, %{subject: "New account registration: " <> ^email} = notice}
 
       assert notice.to == [
                {"", "scott.sproule@gmail.com"},
-               {"", "biosphere-native-plants@outlook.com"}
+               {"", "biosphere_native_plants@outlook.com"}
              ]
 
       refute notice.text_body =~ "/users/log-in/"

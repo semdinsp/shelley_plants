@@ -59,7 +59,7 @@ defmodule ShelleyPlantsWeb.ContactControllerTest do
       assert redirected_to(conn) == ~p"/contact"
       assert Phoenix.Flash.get(conn.assigns.flash, :info) =~ "Thank you"
       assert [%{name: "Jane"}] = Outreach.list_contact_messages(@admin)
-      assert_email_sent(to: "shellsphoto44@gmail.com")
+      assert_email_sent(to: "biosphere_native_plants@outlook.com")
     end
 
     test "an invalid contact message re-renders with errors", %{conn: conn} do
