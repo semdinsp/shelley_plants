@@ -25,8 +25,10 @@ config :shelley_plants, ShelleyPlantsWeb.Endpoint,
 
 # Sender for outgoing email. MAIL_FROM must be an identity verified in SES.
 # Replies go to MAIL_REPLY_TO (the nursery's Outlook inbox by default), since
-# the sender is a noreply@ address with no mailbox.
-mail_from = System.get_env("MAIL_FROM", "scott.sproule@gmail.com")
+# the sender is a noreply@ address with no mailbox. The fallback is on the
+# SES-verified domain: sending as a gmail.com/outlook.com address fails DMARC
+# and lands in spam.
+mail_from = System.get_env("MAIL_FROM", "noreply@biosphere-native-plants.ca")
 
 config :shelley_plants, :mail_sender,
   name: "Biosphere Native Plants",

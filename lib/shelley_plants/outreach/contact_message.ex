@@ -15,7 +15,9 @@ defmodule ShelleyPlants.Outreach.ContactMessage do
   def changeset(contact_message, attrs) do
     contact_message
     |> cast(attrs, [:name, :email, :message])
-    |> update_change(:name, &String.trim/1)
+    # The name goes into the email subject, so fold any line breaks or runs
+    # of whitespace into single spaces.
+    |> update_change(:name, &(&1 |> String.split() |> Enum.join(" ")))
     |> update_change(:email, &String.trim/1)
     |> update_change(:message, &String.trim/1)
     |> validate_required([:name, :email, :message])

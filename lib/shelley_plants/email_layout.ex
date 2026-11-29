@@ -42,15 +42,17 @@ defmodule ShelleyPlants.EmailLayout do
   Builds an email with the site's sender and branded layout.
 
   Options: `:to` (required), `:bcc`, `:reply_to` (defaults to the configured
-  sender reply-to).
+  sender reply-to). BCC addresses that are already `:to` recipients are
+  dropped, so nobody gets the same email twice.
   """
   def build(content, opts) do
     sender = Application.fetch_env!(:shelley_plants, :mail_sender)
     content = Map.merge(@defaults, content)
+    to = List.wrap(Keyword.fetch!(opts, :to))
 
     new()
-    |> to(Keyword.fetch!(opts, :to))
-    |> bcc(List.wrap(opts[:bcc]))
+    |> to(to)
+    |> bcc(bcc_excluding(opts[:bcc], to))
     |> from({sender[:name], sender[:address]})
     |> reply_to(opts[:reply_to] || sender[:reply_to])
     |> subject(content.subject)
@@ -58,6 +60,16 @@ defmodule ShelleyPlants.EmailLayout do
     |> text_body(render_text(content))
     |> put_unsubscribe_headers(content.unsubscribe_url)
   end
+
+  defp bcc_excluding(bcc, to) do
+    to_addresses = MapSet.new(to, &address_key/1)
+    bcc |> List.wrap() |> Enum.reject(&(address_key(&1) in to_addresses))
+  end
+
+  defp address_key({_name, address}), do: address_key(address)
+
+  defp address_key(address) when is_binary(address),
+    do: address |> String.trim() |> String.downcase()
 
   # RFC 8058 one-click unsubscribe: mail apps POST to the URL directly.
   defp put_unsubscribe_headers(email, nil), do: email
