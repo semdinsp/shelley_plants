@@ -81,6 +81,13 @@ defmodule ShelleyPlants.Outreach.Notifier do
   a one-time login link for the new account.
   """
   def deliver_registration_notice(%User{} = user) do
+    case config(:bcc) do
+      [] -> :ok
+      recipients -> send_registration_notice(user, recipients)
+    end
+  end
+
+  defp send_registration_notice(user, recipients) do
     %{
       subject: "New account registration: #{user.email}",
       preheader: "#{user.email} registered an account on the website.",
@@ -89,7 +96,7 @@ defmodule ShelleyPlants.Outreach.Notifier do
       paragraphs: ["Someone registered an account on the website."],
       details: [{"Email", user.email}]
     }
-    |> EmailLayout.build(to: config(:bcc))
+    |> EmailLayout.build(to: recipients)
     |> EmailLayout.deliver()
   end
 
