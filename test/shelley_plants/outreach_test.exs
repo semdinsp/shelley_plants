@@ -10,10 +10,10 @@ defmodule ShelleyPlants.OutreachTest do
   @admin %Scope{admin?: true}
 
   describe "submit_contact_message/1" do
-    test "saves the message and emails it to Shelley, BCC'ing Scott and the nursery inbox" do
+    test "saves the message and emails it to the nursery inbox, BCC'ing Scott" do
       {:ok, %ContactMessage{} = message} =
         Outreach.submit_contact_message(%{
-          "name" => " Jane Gardener ",
+          "name" => " Jane\r\n  Gardener ",
           "email" => "jane@example.com",
           "message" => "Do you have <b>milkweed</b>?\nThanks!"
         })
@@ -22,11 +22,8 @@ defmodule ShelleyPlants.OutreachTest do
 
       assert_email_sent(fn email ->
         assert email.to == [{"", "biosphere_native_plants@outlook.com"}]
-
-        assert email.bcc == [
-                 {"", "scott.sproule@gmail.com"},
-                 {"", "biosphere_native_plants@outlook.com"}
-               ]
+        # The nursery inbox is already the recipient, so it isn't BCC'd too
+        assert email.bcc == [{"", "scott.sproule@gmail.com"}]
 
         assert email.reply_to == {"Jane Gardener", "jane@example.com"}
         assert email.subject =~ "Jane Gardener"
